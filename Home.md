@@ -7,3 +7,6 @@ Denna lektionen skapade jag ett er-diagram för min databas och sedan byggde upp
 
 ## Lektion 2
 Jobbade på den inre sidan med att ta fram hur all data ska presenteras på sidan.
+
+## Lektion 3
+Arbetade med att implementera MVC denna lektion för att skapa en bättre arbetsstuktur. Allt är under MVC standarden och jag kan nu nästa lektion jobba med antingen valideringen eller bygga ut funktionerna. 
