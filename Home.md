@@ -10,3 +10,6 @@ Jobbade på den inre sidan med att ta fram hur all data ska presenteras på sida
 
 ## Lektion 3
 Arbetade med att implementera MVC denna lektion för att skapa en bättre arbetsstuktur. Allt är under MVC standarden och jag kan nu nästa lektion jobba med antingen valideringen eller bygga ut funktionerna. 
+
+## Lektion 4
+Arbetat med att kunna posta bilder på hemsidan och att redigera dem osv. Jobbat vidare på databasen och fixat alla relationer mellan posts, likes och användare. Behöver fortfarande fixa vänner relationerna. 
