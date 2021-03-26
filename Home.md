@@ -13,3 +13,12 @@ Arbetade med att implementera MVC denna lektion för att skapa en bättre arbets
 
 ## Lektion 4
 Arbetat med att kunna posta bilder på hemsidan och att redigera dem osv. Jobbat vidare på databasen och fixat alla relationer mellan posts, likes och användare. Behöver fortfarande fixa vänner relationerna. 
+
+## Lektion 5
+lägg upp photon
+
+## Lektion 6
+söka
+
+
+
