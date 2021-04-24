@@ -1,24 +1,43 @@
 # Welcome to the slutprojektWSP21 av Zoé!
-Som slutproject ska jag skapa en social media med alla grundläggande funktioner som man brukar kunna göra som att skriva ett inlägg, posta en bild eller liknande. Man ska även kunna följa andra samt se deras profiler osv. 
+Som slutproject ska jag skapa en social media med alla grundläggande funktioner. Detta inkluderar att göra en post med eller utan en bild, gilla/kommentera, följa, se andras profiler och ha ett konto som kan redigeras.
 
 ## Lektion 1
-Denna lektionen skapade jag ett er-diagram för min databas och sedan byggde upp min databas utefter ER-diagrammet. _(FRAMTID- fyll på hur allt är strukturerat)_ Sedan började jag med att skapa min förstasida med inlogg och registrerings sida. Här skapade jag två formulär.. _(FRAMTID- fyll på hur allt är strukturerat)_
-
+Denna lektionen skapade jag ett er-diagram för min databas vilket var svårt från en början då det hade varit ett tag sen vi gjorde ett. Så jag kollade på referenser och skapade mitt utefter hur dem hade strukturerat upp det. Sedan gjorde jag några enklare skisser med hur jag ville att min sida skulle se ut från inloggningen, feedet till profilerna. Sedan skapade jag min databas och började med att skapa en tabell för användare så att jag kunde börja med inloggning sidan. Detta gick väldigt smidigt framåt eftersom jag gjorde endast de enklaste delarna så att man kunde skapa användare och logga in utan någon felhantering. Dock det så stötte jag på ett problem vilket var att jag äntligen förhoppningsvis aldrig skriver method som "methode" när det kommer till att ge en HTTP-metod. Det tog ett tag innan jag hade hittat det problemet.
 
 ## Lektion 2
-Jobbade på den inre sidan med att ta fram hur all data ska presenteras på sidan.
+Idag jobbade jag inte direkt med något relaterat med själva webbserverkursen utan jobbade med CSS:en på sidan för att kunna presentera datan. Detta är viktigt för mig att göra då det ökar min motivation för att jobba vidare samt gör datan mer lättläslig när det är mycket data som ska sättas ut på sidan. 
 
 ## Lektion 3
-Arbetade med att implementera MVC denna lektion för att skapa en bättre arbetsstuktur. Allt är under MVC standarden och jag kan nu nästa lektion jobba med antingen valideringen eller bygga ut funktionerna. 
+Idag arbetade jag med att implementera MVC för att skapa en bättre arbetsstruktur. Det var simpelt att skapa då det endast var att kopiera och skapa funktioner. Detta valde jag att göra nu då det kommer ta mer tid att fixa desto mer kod jag har. 
+
+I början av arbetet valde jag att endast bygga upp en del av databasen då det endast är viktigt att de tabeller som ska användas samt som påverkar varandra existerar. Så denna lektion började jag med att skapa tabellerna för posts då det är det mest centrala i hela arbetet och kommer vara det jag implementerar nästa lektion. Det svåra med detta var när jag ska ha två olika posts med och utan bild. Från en början tänkte jag att man kunde ha två olika tabeller för de olika posts men insåg att det då skulle bli mycket krångligt. Det beror på att post skulle kunna ha två id:n och då behöva hålla koll på vilken tabell dem befinner sig i. Även när det gäller att visa informationen på sidan skulle det bli jobbigt att blanda ihop informationen utefter senaste inlägg. En annan faktor var även att det skulle behöva finnas två relationstabeller mellan posts och user så jag bestämde mig att lägga in dem i samma tabell. För att urskilja på dem två så under kolumnen post som innehåller bildens src så lämnade jag bara den tom. Det är inte heller ofta man behöver urskilja på dem heller så detta var det bästa alternativet enligt mig. Så det man sedan får göra i SLIM filen är att ge datan villkor efter om kolumnen post är tom eller inte.  
 
 ## Lektion 4
-Arbetat med att kunna posta bilder på hemsidan och att redigera dem osv. Jobbat vidare på databasen och fixat alla relationer mellan posts, likes och användare. Behöver fortfarande fixa vänner relationerna. 
+Denna lektion fortsatte jag med mitt arbete gällande posts så jag började med att kolla på inlägget på classroom om att posta bilder på sin webbserver. Jag tyckte att det var väldigt smart att lägga till webbadressen i tabellen istället för att lägga in en bild. Att skapa ett inlägg var relativt simpelt när man följde exemplet då det inte var så mycket variation i vad man behövde göra. Dock att sedan visa bilden man har valt var svårare vilket jag inte fick fungera då man skulle behöva uppdatera sidan då den datan inte är dynamisk så istället gjorde jag en ny sida där man kan edit informationen och lägga till text osv. Jag försökte även att kunna redigera bilderna här så att man får en viss höjd/width, kan somma in/ut och välja delen av bilden man vill ha (alltså redigera den). Detta tyckte jag skulle bli skit coolt att kunna göra dock så insåg jag att för att lyckas med detta skulle jag behöva "jump down a rabbit hole" då man endast kan göra detta om man omvandlar bilden till base64 eller to blob format vilket inte går att omvandla tillbaka. Då detta inte tillhör kursen och betygsätt så spenderade jag inte så mycket mer tid på det. Vi kan dock låtsas att man kan göra det... Så istället sätter jag på bilderna en viss höjd/vidd och säger croppar dem genom css:en så blir dem som dem blir. 
 
 ## Lektion 5
-lägg upp photon
+Efter att har gjort så att man kan skapa posts så återgick jag till feedet där man ska kunna se alla posts och började på villkoren. Här kollade jag endast om attributet posts var tom eller inte och fick ut en post med eller utan bild på det sättet. Sedan började jag med resten av layouten med profilbild, texten, användarnamn, gilla-knapp/kommentar-knapp. Jag gjorde aldrig något mer med att fylla i layouten med den rätta informationen denna lektion utan skapade en dynamisk route för att kunna se bilden samt kommentera på bilden. Jag började även här med att skapa en form för kommentarer vilket går bra tills jag skapar två inlägg. Det berodde på att att det returnerades mer saker än en så jag ittererade igenom varje comment_idn och tar fram all information ifrån den. En förbättring här skulle vara att göra en inner join vilket jag kommer fixa nästa lektion.
+
+Gjorde även så att man kan gilla en bild. Detta var relativt simpelt då jag kollade i tabellen om attributen post_id och user_id redan fanns så tog jag bort dem annars la jag till dem i tabellen. Här lärde jag mig att om en databas inte innehåller något returneras en tom array vilket jag hade till nytta i senare funktioner också.
 
 ## Lektion 6
-söka
+Idag så gick jag ifrån feedet och istället påbörjade profilerna och implementera så att man kunde se sina egna posts. Även här använde jag vilkor i slim för att skilja på de olika posten samt lite js + en knapp för att kunna gå fram och tillbaka mellan dem. Sedan jag jag vidare till att skapa en sök funktion så att man kan hitta olika användare och lägga till dem som vänner. Så då skapade jag en input search field som innehöll en massa a-tags som jag sedan använde js för att kunna söka på. Med dessa kunde jag skapa ennu en dynamisk rout. Här använde jag använde jag samma format som jag hade på den personliga profilen. Skillnaden är att andra användare har även en följ knapp. Med detta implementerade jag även den sista delen av databasen vilket är användarnas relation till varandra. 
 
+När jag hade byggt upp så många funktioner under dessa lektioner så blev det svårare och svårare att hålla sig till retfull-routes så jag var tvungen att använda egna namn. Dock så kom jag på att man kunde använda olika mappar med dess tema och använda retfull-routes genom dem.
+
+## Lektion 7
+Under denna lektion gick jag tillbaka till feedet för att försöka men hjälp av joints att få ut all information från databasen som jag behöver till varje post. Detta tog väldigt långt tid att lista ut då jag hade flera relations tabeller att kolla på och jämföra. Under denna process insåg jag att det var bäst att testa sin SQL syntax i själva db-browser för att se om man får rätt eller inte. Mitt problem här var att jag fick en massa dubbletter eller inte all information jag behövde när jag försökte se på powerpointen om att ta ut flera saker från tabeller. Sedan kollade jag på internet och gjorde en massa resurch och kollade på hur man fixa de problem jag stötte på. Så när min metod var att börja med att få ut en sak i taget och "bygga upp" informationen. Det som var svårast var att jag behövde kolla på users två gånger men kom fram till att man kunde döpa om den typ och då använda den. 
+
+## Lektion 8
+Jag började lektionen med att skriva om sökfunktionen och istället använda datalist som gör sökningsfunktionen åt mig istället så jag inte behöver js eller en massa css för att få en drop-down meny att fungera. Den filtrerar även snyggare när man söker. Problemet här var att kunna gå till olika sidor eftersom man var tvungen att använda options istället för a-tag. Lösningen var att sätta de olika väderna till en url och använda onChange function som redirectar mig till användarnas sida.
+
+Resterande av lektionen använde jag på inloggnings sidan för att jobba med valideringen samt säkerheten så att den inte ska vara lika lätt att hacka. Här använder jag funktioner för att kolla om input fälten är tomma, lösenorden inte matchar, fel lösenord och så att någon inte spammar in lösenord. Det svåraste här var att bestämma hur man skulle gå till väga när man ska kolla om allt är som det ska. Jag valde att görra sessions som innehåller en bool samt som då skickas med. Om användaren submittar kommer sidan laddas om och man kommer få en varning angående det som var fel.
+
+
+## Innan inlämningen
+
+
+## Slutord
+Jag har officiellt lärt mig skriva methode vilket har underlättat sååå himmla mycket. (ha ha ha)
 
 
