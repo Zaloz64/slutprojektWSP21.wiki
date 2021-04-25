@@ -33,10 +33,6 @@ Jag började lektionen med att skriva om sökfunktionen och istället använda d
 
 Resterande av lektionen använde jag på inloggnings sidan för att jobba med valideringen samt säkerheten så att den inte ska vara lika lätt att hacka. Här använder jag funktioner för att kolla om input fälten är tomma, lösenorden inte matchar, fel lösenord och så att någon inte spammar in lösenord. Det svåraste här var att bestämma hur man skulle gå till väga när man ska kolla om allt är som det ska. Jag valde att görra sessions som innehåller en bool samt som då skickas med. Om användaren submittar kommer sidan laddas om och man kommer få en varning angående det som var fel.
 
-
-## Innan inlämningen
-
-
 ## Slutord
 Jag har officiellt lärt mig skriva methode vilket har underlättat sååå himmla mycket. (ha ha ha)
 
